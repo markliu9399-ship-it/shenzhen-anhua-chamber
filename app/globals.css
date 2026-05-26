@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* 官方商协会门户风格 */
+:root {
+  --bg-page: #ffffff;
+  --bg-gray: #f5f5f5;
+  --bg-gray-deep: #ebebeb;
+  --foreground: #333333;
+  --foreground-title: #1a1a1a;
+  --muted: #666666;
+  --nav-blue: #1565b8;
+  --nav-blue-dark: #0d4a8c;
+  --nav-blue-light: #e8f2fa;
+  --accent-red: #c8161d;
+  --accent-gold: #b8860b;
+  --border: #dddddd;
+  --border-dark: #cccccc;
+  --container-max: 1200px;
+  --section-title-blue: #1565b8;
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-nav-blue: var(--nav-blue);
+  --color-nav-blue-dark: var(--nav-blue-dark);
+  --color-nav-blue-light: var(--nav-blue-light);
+  --color-accent-red: var(--accent-red);
+  --color-border: var(--border);
+  --color-card: var(--bg-page);
+  --font-sans: var(--font-noto-sans-sc), "PingFang SC", "Microsoft YaHei",
+    "SimSun", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* 门户栏目标题 */
+.portal-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--nav-blue);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.portal-title-bar h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--section-title-blue);
+  padding-left: 12px;
+  border-left: 4px solid var(--nav-blue);
+  line-height: 1.2;
+}
+
+/* 门户新闻列表 */
+.portal-list li {
+  border-bottom: 1px dashed var(--border);
+}
+
+.portal-list li:last-child {
+  border-bottom: none;
+}
+
+.portal-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  color: var(--foreground);
+  transition: color 0.2s;
+}
+
+.portal-list a:hover {
+  color: var(--nav-blue);
+}
+
+.portal-list .date {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+}
+
+.portal-list .title {
+  flex: 1;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 资讯中心 Tab */
+.portal-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-gray);
+}
+
+.portal-tabs button {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.portal-tabs button.active {
+  color: var(--nav-blue);
+  background: #fff;
+  border-top: 2px solid var(--nav-blue);
+  margin-bottom: -1px;
+}
+
+.btn-more {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.btn-more:hover {
+  color: var(--nav-blue);
+}
+
+.article-content {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--foreground);
+}
+
+.article-content p {
+  margin-bottom: 1em;
+}
+
+.article-content h2,
+.article-content h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  font-weight: 700;
+  color: var(--foreground-title);
+}
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em 0;
+}
+
+.article-content a {
+  color: var(--nav-blue);
+  text-decoration: underline;
+}

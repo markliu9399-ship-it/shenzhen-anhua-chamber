@@ -1,0 +1,66 @@
+---
+description: 深圳安化商会官网 — 技术栈、目录结构与开发约定
+alwaysApply: true
+---
+
+# 深圳市安化商会官网
+
+## 项目定位
+
+- 官方商会门户站（参考中国翻译协会式白底蓝导航正式风格）
+- 工作目录：`shenzhen-anhua-chamber/`（含 `package.json` 的根目录）
+- 中文优先；会员仅展示，无前台登录
+
+## 技术栈
+
+- Next.js 16 App Router、React 19、Tailwind 4、TypeScript
+- Payload CMS 3 + PostgreSQL（`@payloadcms/db-postgres`、Lexical 富文本）
+- `package.json` 含 `"type": "module"`
+
+## 目录结构
+
+```
+app/(site)/          # 前台：自带 <html><body>（无根 app/layout.tsx）
+app/(payload)/       # Payload：RootLayout 渲染 <html><body>
+  admin/[[...segments]]/page.tsx
+  api/[...slug]/route.ts
+payload/collections/ # Articles, Media, Users
+lib/                 # payload、articles、home-news、mock 数据
+docs/                # PLAN.md、PAYLOAD_SETUP.md
+```
+
+## 已锁定产品决策
+
+- 党建不单独 `/party`，归入新闻 `dangjian` 分类
+- 无会员登录；备案号上线后再填
+- 数据库无内容时，前台新闻回退 `lib/data/mock.ts`
+
+## Payload / Admin 约定
+
+- 配置：`payload.config.ts`，路径别名 `@payload-config`
+- `routes.admin: "/admin"`、`routes.api: "/api"`
+- **勿**在 `admin/[[...segments]]/page.tsx` 将 `segments` 设为 `?? []`；应原样传入 `RootPage({ config, params, searchParams, importMap })`
+- 修改集合/编辑器后运行：`npm run generate:importmap`
+- 勿在根 `app/layout.tsx` 再包一层 `<html><body>`（会与 Payload `RootLayout` 嵌套冲突）
+
+## 样式与 UI
+
+- 全局样式：`app/globals.css`（portal 类：`.portal-list`、`.portal-tabs` 等）
+- 主色导航：`#1565b8`；组件在 `components/layout/`、`components/home/`、`components/ui/`
+
+## 常用命令
+
+```bash
+npm run db:up              # Docker PostgreSQL
+npm run dev                # 检查 DB + importMap + next dev
+npm run generate:importmap
+npm run build
+```
+
+- 后台：http://localhost:3000/admin
+- 环境变量见 `.env.example`（`DATABASE_URL`、`PAYLOAD_SECRET`、`NEXT_PUBLIC_SERVER_URL`）
+
+## 代码原则
+
+- 最小改动；匹配现有命名与组件风格
+- 不擅自提交 git；不扩大未请求范围
